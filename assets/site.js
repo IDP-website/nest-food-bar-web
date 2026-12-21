@@ -66,7 +66,7 @@ const MENU=[
   ['Nest benedict','Poached eggs, ponzu hollandaise and baby spinach on a grilled cheese waffle, with',null,{star:1,opts:[['pulled beef',185],['salmon',185],['gypsy ham',175],['bacon',170],['mushrooms (V)',155]]}],
   ['Nest classic breakfast','Bacon, beef sausage, mushrooms and tomato, with your choice of egg and bread',138],
   ['Nest breakfast bagel','Toasted bagel, avocado crema, rocket and chilli mayo, with',null,{opts:[['crispy bacon, grilled halloumi and fig',135],['egg, sautéed mushrooms and seasonal herbs',115]]}]]},
- {k:'Lunch & dinner',when:'Eleven thirty to nine',items:[
+ {k:'Lunch & dinner',when:'Eleven thirty to ten',items:[
   ['#','Skinny dip'],
   ['Nest salad','Cos lettuce, cherry tomatoes, cucumber and peppers, served with crispy poppadoms',98],
   ['Crispy salmon bites','Crunchy rice paper, salmon tartare, avocado and wasabi mousse',155,{star:1}],
@@ -93,7 +93,7 @@ const MENU=[
   ['Burnt lemon seafood pasta','Linguine with seafood, peas and sugar snap peas in a buttery cream sauce with parmesan',180],
   ['#','Mussel pot Wednesday'],
   ['Creamy mussel pot','With baguette. Wednesdays only',185,{star:1}]]},
- {k:'Sunset bites',when:'Eleven thirty to nine',items:[
+ {k:'Sunset bites',when:'Eleven thirty to ten',items:[
   ['Cheese balls','Crispy aged cheddar croquettes on basil aioli',74,{v:1}],
   ['Falafel balls','Crisp chickpea falafel with lemon herb yoghurt',72,{v:1}],
   ['Sunset fries','',null,{v:1,opts:[['with ketchup',52],['with parmesan and truffle mayo',82]]}],
@@ -127,7 +127,7 @@ const MENU=[
   ['#','Softs and water'],
   ['Aqua V still or sparkling','',null,{opts:[['300 ml',32],['750 ml',55]]}],['Appletiser or Grapetiser','330 ml',50],['Coke, Coke Zero, Sprite or Cream Soda','300 ml',35],
   ['Fitch & Leedes soda or tonic','200 ml',35],['Bos iced tea','300 ml',40],['Red Bull','',48]]},
- {k:'Bar & wine',when:'Eleven thirty to nine',items:[
+ {k:'Bar & wine',when:'Eleven thirty to ten',items:[
   ['#','Cider and beer'],
   ['Savanna Dry or Light','',48],['Castle or Castle Lite','',42],['Windhoek Lager or Draught','',50],['Heineken','',49],['Devil’s Peak Lager','',49],['Red Bridge Zero','',69],['Beer on tap','',62],
   ['#','Spirits and cocktails'],
@@ -175,9 +175,9 @@ $$('#tabs button').forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{if(e.ke
 show(T.h<11?0:T.h>=17?2:1);
 
 /* open now */
-const st=$('#status');const open=T.h>=8&&T.h<21;
+const st=$('#status');const open=T.h>=8&&T.h<22;
 const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round(h%1*60)).padStart(2,'0');
-st.textContent=open?`Open now · last orders 21:00`:(T.h<8?'Closed · opens today at 08:00':'Closed · opens tomorrow at 08:00');
+st.textContent=open?`Open now until 22:00 · last orders 21:00`:(T.h<8?'Closed · opens today at 08:00':'Closed · opens tomorrow at 08:00');
 st.classList.toggle('closed',!open);
 
 /* sunset tonight in Knysna (NOAA approximation) */
